@@ -1,0 +1,11 @@
+Host,Asset_Owner,Asset_Criticality
+srv-web-01,IT-Infra,High
+srv-db-01,IT-Infra,High
+srv-app-01,Dev-Team,Medium
+srv-files-01,IT-Infra,Medium
+pc-sales-01,Sales-Team,Low
+pc-dev-01,Dev-Team,Medium
+pc-hr-01,HR-Team,Low
+srv-dc-01,IT-Infra,High
+fwl-main-01,IT-Security,High
+pc-finance-01,Finance-Team,Medium

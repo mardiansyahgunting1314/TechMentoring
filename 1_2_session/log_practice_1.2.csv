@@ -1,0 +1,181 @@
+Timestamp,IP_Address,Username,Status,Event_Description
+2025-11-08T13:00:48,10.1.1.50,b.kurniawan,File_Read,Action File_Read by user b.kurniawan
+2025-11-08T13:01:51,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T13:02:41,192.168.1.20,d.wijaya,File_Read,Action File_Read by user d.wijaya
+2025-11-08T13:03:30,10.1.1.58,r.lim,Access Granted,Action Access Granted by user r.lim
+2025-11-08T13:03:37,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T13:04:48,192.168.1.20,a.lee,Access Denied,Failed access attempt to resource /files
+2025-11-08T13:05:20,192.168.1.20,b.kurniawan,Access Granted,Action Access Granted by user b.kurniawan
+2025-11-08T13:06:04,10.1.1.58,d.wijaya,Access Denied,Failed access attempt to resource /files
+2025-11-08T13:07:05,192.168.1.35,r.lim,Access Granted,Action Access Granted by user r.lim
+2025-11-08T13:07:34,192.168.1.15,r.lim,File_Write,Action File_Write by user r.lim
+2025-11-08T13:07:40,192.168.2.22,a.lee,File_Write,Action File_Write by user a.lee
+2025-11-08T13:08:19,192.168.1.35,a.lee,File_Read,Action File_Read by user a.lee
+2025-11-08T13:08:22,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T13:09:04,192.168.1.20,s.rahayu,File_Read,Action File_Read by user s.rahayu
+2025-11-08T13:09:49,192.168.1.15,b.kurniawan,Access Granted,Action Access Granted by user b.kurniawan
+2025-11-08T13:12:08,192.168.1.15,s.rahayu,File_Write,Action File_Write by user s.rahayu
+2025-11-08T13:12:12,192.168.1.35,b.kurniawan,File_Read,Action File_Read by user b.kurniawan
+2025-11-08T13:12:22,10.1.1.58,a.lee,File_Write,Action File_Write by user a.lee
+2025-11-08T13:12:40,10.1.1.58,r.lim,Access Granted,Action Access Granted by user r.lim
+2025-11-08T13:12:57,192.168.2.22,b.kurniawan,File_Write,Action File_Write by user b.kurniawan
+2025-11-08T13:14:03,192.168.1.20,b.kurniawan,Access Granted,Action Access Granted by user b.kurniawan
+2025-11-08T13:14:19,192.168.1.20,d.wijaya,File_Read,Action File_Read by user d.wijaya
+2025-11-08T13:15:06,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T13:15:36,10.1.1.58,s.rahayu,Access Granted,Action Access Granted by user s.rahayu
+2025-11-08T13:16:56,10.1.1.50,a.lee,Logout,Action Logout by user a.lee
+2025-11-08T13:17:08,10.1.1.58,d.wijaya,File_Write,Action File_Write by user d.wijaya
+2025-11-08T13:17:44,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T13:17:54,192.168.1.20,d.wijaya,Access Denied,Failed access attempt to resource /files
+2025-11-08T13:25:57,192.168.1.35,d.wijaya,File_Read,Action File_Read by user d.wijaya
+2025-11-08T13:26:02,192.168.1.20,s.rahayu,File_Write,Action File_Write by user s.rahayu
+2025-11-08T13:26:35,10.1.1.50,a.lee,Logout,Action Logout by user a.lee
+2025-11-08T13:26:36,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T13:27:58,192.168.1.35,d.wijaya,Access Denied,Failed access attempt to resource /files
+2025-11-08T13:28:35,192.168.1.15,b.kurniawan,Logout,Action Logout by user b.kurniawan
+2025-11-08T13:30:41,10.1.1.58,r.lim,File_Write,Action File_Write by user r.lim
+2025-11-08T13:31:42,192.168.1.35,d.wijaya,File_Write,Action File_Write by user d.wijaya
+2025-11-08T13:31:57,192.168.1.20,d.wijaya,Access Denied,Failed access attempt to resource /files
+2025-11-08T13:33:14,192.168.2.22,a.lee,File_Read,Action File_Read by user a.lee
+2025-11-08T13:34:19,192.168.2.22,a.lee,Logout,Action Logout by user a.lee
+2025-11-08T13:34:25,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T13:36:22,192.168.2.22,s.rahayu,Logout,Action Logout by user s.rahayu
+2025-11-08T13:42:28,192.168.1.20,r.lim,Logout,Action Logout by user r.lim
+2025-11-08T13:44:05,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T13:44:23,192.168.1.35,d.wijaya,Access Granted,Action Access Granted by user d.wijaya
+2025-11-08T13:44:35,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T13:45:13,192.168.2.22,a.lee,Logout,Action Logout by user a.lee
+2025-11-08T13:49:45,10.1.1.58,d.wijaya,Logout,Action Logout by user d.wijaya
+2025-11-08T13:50:37,192.168.1.15,r.lim,Access Denied,Failed access attempt to resource /files
+2025-11-08T13:52:45,10.1.1.58,r.lim,File_Read,Action File_Read by user r.lim
+2025-11-08T13:53:35,192.168.1.15,d.wijaya,File_Read,Action File_Read by user d.wijaya
+2025-11-08T13:55:21,192.168.1.35,r.lim,Access Granted,Action Access Granted by user r.lim
+2025-11-08T13:56:29,10.1.1.58,a.lee,File_Write,Action File_Write by user a.lee
+2025-11-08T13:56:59,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T13:57:38,192.168.1.20,a.lee,File_Write,Action File_Write by user a.lee
+2025-11-08T13:58:43,192.168.1.20,s.rahayu,Access Granted,Action Access Granted by user s.rahayu
+2025-11-08T14:00:32,192.168.1.15,a.lee,File_Read,Action File_Read by user a.lee
+2025-11-08T14:00:57,192.168.1.35,d.wijaya,Access Denied,Failed access attempt to resource /files
+2025-11-08T14:02:01,10.1.1.58,r.lim,File_Write,Action File_Write by user r.lim
+2025-11-08T14:02:32,10.1.1.50,r.lim,File_Read,Action File_Read by user r.lim
+2025-11-08T14:02:47,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T14:04:14,192.168.1.15,b.kurniawan,File_Write,Action File_Write by user b.kurniawan
+2025-11-08T14:06:17,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T14:07:58,192.168.1.35,r.lim,Access Granted,Action Access Granted by user r.lim
+2025-11-08T14:08:51,192.168.1.20,s.rahayu,Logout,Action Logout by user s.rahayu
+2025-11-08T14:09:30,192.168.2.22,d.wijaya,Access Denied,Failed access attempt to resource /files
+2025-11-08T14:09:58,10.1.1.58,d.wijaya,File_Read,Action File_Read by user d.wijaya
+2025-11-08T14:10:11,192.168.2.22,r.lim,Logout,Action Logout by user r.lim
+2025-11-08T14:10:12,192.168.1.20,s.rahayu,Access Granted,Action Access Granted by user s.rahayu
+2025-11-08T14:10:13,192.168.1.20,s.rahayu,File_Write,Action File_Write by user s.rahayu
+2025-11-08T14:10:53,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T14:11:23,192.168.1.20,b.kurniawan,File_Write,Action File_Write by user b.kurniawan
+2025-11-08T14:11:25,192.168.1.15,b.kurniawan,Access Granted,Action Access Granted by user b.kurniawan
+2025-11-08T14:11:39,192.168.1.15,s.rahayu,File_Read,Action File_Read by user s.rahayu
+2025-11-08T14:12:41,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T14:12:50,192.168.1.15,a.lee,Access Granted,Action Access Granted by user a.lee
+2025-11-08T14:14:40,192.168.1.15,r.lim,Access Granted,Action Access Granted by user r.lim
+2025-11-08T14:15:07,10.1.1.50,d.wijaya,File_Read,Action File_Read by user d.wijaya
+2025-11-08T14:16:38,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T14:16:57,192.168.1.15,d.wijaya,File_Read,Action File_Read by user d.wijaya
+2025-11-08T14:16:59,192.168.1.20,d.wijaya,Access Granted,Action Access Granted by user d.wijaya
+2025-11-08T14:17:03,192.168.1.20,d.wijaya,File_Read,Action File_Read by user d.wijaya
+2025-11-08T14:17:13,192.168.1.20,a.lee,Access Granted,Action Access Granted by user a.lee
+2025-11-08T14:19:37,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T14:20:39,192.168.1.20,b.kurniawan,File_Write,Action File_Write by user b.kurniawan
+2025-11-08T14:20:52,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T14:21:01,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T14:21:19,192.168.1.35,b.kurniawan,File_Read,Action File_Read by user b.kurniawan
+2025-11-08T14:21:26,192.168.1.35,a.lee,Logout,Action Logout by user a.lee
+2025-11-08T14:21:58,192.168.2.22,r.lim,Access Granted,Action Access Granted by user r.lim
+2025-11-08T14:22:36,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T14:24:20,192.168.2.22,d.wijaya,File_Write,Action File_Write by user d.wijaya
+2025-11-08T14:24:31,192.168.2.22,s.rahayu,File_Write,Action File_Write by user s.rahayu
+2025-11-08T14:26:02,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T14:27:10,10.1.1.58,r.lim,File_Write,Action File_Write by user r.lim
+2025-11-08T14:29:49,10.1.1.58,b.kurniawan,File_Read,Action File_Read by user b.kurniawan
+2025-11-08T14:30:01,10.1.1.58,a.lee,Logout,Action Logout by user a.lee
+2025-11-08T14:30:16,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T14:30:25,192.168.1.35,r.lim,File_Write,Action File_Write by user r.lim
+2025-11-08T14:33:41,10.1.1.58,s.rahayu,Access Granted,Action Access Granted by user s.rahayu
+2025-11-08T14:36:15,192.168.1.35,b.kurniawan,Logout,Action Logout by user b.kurniawan
+2025-11-08T14:36:16,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T14:37:13,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T14:38:17,10.1.1.50,r.lim,Logout,Action Logout by user r.lim
+2025-11-08T14:38:59,192.168.1.20,s.rahayu,Logout,Action Logout by user s.rahayu
+2025-11-08T14:40:24,192.168.1.20,r.lim,File_Write,Action File_Write by user r.lim
+2025-11-08T14:40:43,10.1.1.58,b.kurniawan,Access Granted,Action Access Granted by user b.kurniawan
+2025-11-08T14:42:55,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T14:43:26,10.1.1.50,r.lim,File_Read,Action File_Read by user r.lim
+2025-11-08T14:47:50,192.168.1.35,b.kurniawan,File_Write,Action File_Write by user b.kurniawan
+2025-11-08T14:47:56,192.168.1.20,r.lim,Access Granted,Action Access Granted by user r.lim
+2025-11-08T14:48:58,192.168.1.15,d.wijaya,File_Read,Action File_Read by user d.wijaya
+2025-11-08T14:50:17,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T14:51:35,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T14:52:40,192.168.1.15,r.lim,Logout,Action Logout by user r.lim
+2025-11-08T14:52:52,10.1.1.58,s.rahayu,Logout,Action Logout by user s.rahayu
+2025-11-08T14:54:31,192.168.1.15,a.lee,Access Granted,Action Access Granted by user a.lee
+2025-11-08T14:55:04,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T14:55:35,192.168.2.22,s.rahayu,Logout,Action Logout by user s.rahayu
+2025-11-08T14:56:14,192.168.1.15,r.lim,Access Granted,Action Access Granted by user r.lim
+2025-11-08T14:57:11,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T14:59:02,10.1.1.50,s.rahayu,Logout,Action Logout by user s.rahayu
+2025-11-08T15:02:30,192.168.1.20,r.lim,File_Read,Action File_Read by user r.lim
+2025-11-08T15:02:37,192.168.1.35,r.lim,File_Write,Action File_Write by user r.lim
+2025-11-08T15:03:23,192.168.2.22,d.wijaya,Access Granted,Action Access Granted by user d.wijaya
+2025-11-08T15:04:36,10.1.1.50,d.wijaya,File_Write,Action File_Write by user d.wijaya
+2025-11-08T15:06:05,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T15:06:38,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T15:08:11,10.1.1.50,r.lim,File_Read,Action File_Read by user r.lim
+2025-11-08T15:11:52,192.168.1.35,r.lim,Access Denied,Failed access attempt to resource /files
+2025-11-08T15:13:18,10.1.1.58,d.wijaya,Logout,Action Logout by user d.wijaya
+2025-11-08T15:13:33,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T15:13:51,192.168.2.22,r.lim,Logout,Action Logout by user r.lim
+2025-11-08T15:15:06,192.168.1.20,d.wijaya,File_Read,Action File_Read by user d.wijaya
+2025-11-08T15:15:37,192.168.1.20,d.wijaya,Logout,Action Logout by user d.wijaya
+2025-11-08T15:15:54,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T15:16:45,192.168.2.22,d.wijaya,Logout,Action Logout by user d.wijaya
+2025-11-08T15:17:30,192.168.2.22,d.wijaya,File_Write,Action File_Write by user d.wijaya
+2025-11-08T15:18:38,192.168.1.35,b.kurniawan,File_Read,Action File_Read by user b.kurniawan
+2025-11-08T15:20:39,10.1.1.50,b.kurniawan,File_Read,Action File_Read by user b.kurniawan
+2025-11-08T15:21:51,10.1.1.50,s.rahayu,Logout,Action Logout by user s.rahayu
+2025-11-08T15:23:11,10.1.1.58,a.lee,File_Write,Action File_Write by user a.lee
+2025-11-08T15:24:49,192.168.1.15,s.rahayu,Logout,Action Logout by user s.rahayu
+2025-11-08T15:25:01,192.168.1.35,d.wijaya,Access Granted,Action Access Granted by user d.wijaya
+2025-11-08T15:25:28,10.1.1.58,r.lim,File_Write,Action File_Write by user r.lim
+2025-11-08T15:26:46,10.1.1.50,s.rahayu,Logout,Action Logout by user s.rahayu
+2025-11-08T15:26:56,10.1.1.58,a.lee,Access Granted,Action Access Granted by user a.lee
+2025-11-08T15:26:59,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T15:27:31,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T15:27:43,10.1.1.58,s.rahayu,File_Write,Action File_Write by user s.rahayu
+2025-11-08T15:31:35,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T15:33:38,10.1.1.50,s.rahayu,Access Granted,Action Access Granted by user s.rahayu
+2025-11-08T15:34:25,192.168.1.15,b.kurniawan,Access Denied,Failed access attempt to resource /files
+2025-11-08T15:35:30,10.1.1.58,d.wijaya,File_Read,Action File_Read by user d.wijaya
+2025-11-08T15:36:12,10.1.1.58,r.lim,Access Granted,Action Access Granted by user r.lim
+2025-11-08T15:36:29,192.168.2.22,s.rahayu,Access Granted,Action Access Granted by user s.rahayu
+2025-11-08T15:36:36,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T15:36:41,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T15:37:20,192.168.2.22,a.lee,File_Write,Action File_Write by user a.lee
+2025-11-08T15:37:47,10.1.1.50,s.rahayu,Access Granted,Action Access Granted by user s.rahayu
+2025-11-08T15:37:50,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T15:37:51,192.168.1.15,r.lim,Access Granted,Action Access Granted by user r.lim
+2025-11-08T15:37:56,10.1.1.50,r.lim,Access Granted,Action Access Granted by user r.lim
+2025-11-08T15:38:26,192.168.1.35,b.kurniawan,Logout,Action Logout by user b.kurniawan
+2025-11-08T15:39:26,192.168.2.22,d.wijaya,File_Read,Action File_Read by user d.wijaya
+2025-11-08T15:39:38,192.168.1.35,r.lim,File_Write,Action File_Write by user r.lim
+2025-11-08T15:42:09,10.1.1.50,s.rahayu,File_Write,Action File_Write by user s.rahayu
+2025-11-08T15:42:27,192.168.1.20,d.wijaya,File_Write,Action File_Write by user d.wijaya
+2025-11-08T15:46:46,192.168.1.20,s.rahayu,File_Write,Action File_Write by user s.rahayu
+2025-11-08T15:47:36,192.168.1.20,r.lim,File_Read,Action File_Read by user r.lim
+2025-11-08T15:49:16,192.168.2.22,d.wijaya,Access Granted,Action Access Granted by user d.wijaya
+2025-11-08T15:50:04,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T15:50:59,192.168.1.15,d.wijaya,File_Write,Action File_Write by user d.wijaya
+2025-11-08T15:51:48,192.168.2.22,r.lim,File_Write,Action File_Write by user r.lim
+2025-11-08T15:51:48,10.1.1.58,a.lee,Access Granted,Action Access Granted by user a.lee
+2025-11-08T15:52:18,192.168.1.20,r.lim,Logout,Action Logout by user r.lim
+2025-11-08T15:53:11,10.1.1.50,b.kurniawan,Access Granted,Action Access Granted by user b.kurniawan
+2025-11-08T15:57:57,192.168.1.20,a.lee,File_Read,Action File_Read by user a.lee
+2025-11-08T15:58:23,192.168.1.35,d.wijaya,Access Granted,Action Access Granted by user d.wijaya
+2025-11-08T15:58:26,10.254.254.10,unknown,Access Denied,Failed access attempt to resource /admin
+2025-11-08T15:59:09,192.168.1.20,s.rahayu,File_Write,Action File_Write by user s.rahayu

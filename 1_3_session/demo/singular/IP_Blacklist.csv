@@ -1,0 +1,7 @@
+IP_Address,Attacker_Info
+1.2.3.4,Known Bad Actor (RU)
+104.21.23.15,Botnet C&C
+198.51.100.10,Phishing Host
+203.0.113.5,Tor Exit Node
+185.15.59.223,Scanning IP
+8.8.8.8,Google DNS (Safe)

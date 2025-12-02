@@ -1,0 +1,11 @@
+Employee_ID,Username,Full_Name,Department,Job_Title,Manager_Username,Office_Location,Email,Phone_Extension,Access_Level,Last_Password_Change,Status,Hire_Date
+1001,jsmith,John Smith,IT Security,Security Analyst,rlee,New York,jsmith@company.com,x4501,Admin,2025-10-15,Active,2020-05-10
+1002,awong,Alice Wong,Engineering,Software Engineer II,badebayo,San Francisco,awong@company.com,x2304,User,2025-09-30,Active,2021-03-12
+1003,mchen,Michael Chen,Sales,Account Executive,dperez,New York,mchen@company.com,x4502,User,2025-10-22,Active,2019-11-01
+1004,badebayo,Bayo Adebayo,Engineering,Engineering Manager,awong,San Francisco,badebayo@company.com,x2301,Manager,2025-08-10,Active,2018-07-20
+1005,sgupta,Sunita Gupta,Finance,Financial Analyst,tbrown,London,sgupta@company.com,x7801,User,2025-11-01,Active,2022-01-15
+1006,rlee,Robert Lee,IT Security,Security Manager,jsmith,New York,rlee@company.com,x4500,Manager,2025-09-15,Active,2017-02-28
+1007,dperez,Diana Perez,Sales,Sales Director,mchen,New York,dperez@company.com,x4509,Manager,2025-10-05,Active,2016-08-19
+1008,kjohnson,Kevin Johnson,Marketing,Marketing Specialist,kjohnson,San Francisco,kjohnson@company.com,x2310,User,2025-10-11,On_Leave,2021-06-05
+1009,tbrown,Tamika Brown,Finance,Finance Manager,sgupta,London,tbrown@company.com,x7800,Manager,2025-09-28,Active,2019-04-30
+1010,lgarcia,Luis Garcia,IT Security,Incident Responder,rlee,New York,lgarcia@company.com,x4503,Admin,2025-10-18,Active,2023-01-20
