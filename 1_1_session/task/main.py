@@ -1,13 +1,11 @@
+"""Membuat data latihan: Asset_Inventory.csv dan Vulnerability_Scan.csv."""
+
 import csv
 import random
 
-# --- Bagian 1: Membuat 'Asset_Inventory.csv' ---
-# Ini adalah tabel acuan (master list) kita.
-# Kolomnya: Host, Pemilik_Aset, Level_Kritis_Aset
-# Ini adalah "Unique Key" kita -> Host
-
-asset_headers = ['Host', 'Asset_Owner', 'Asset_Criticality']
-asset_data = [
+# Tabel acuan (master list). "Unique Key" kita adalah Host.
+ASSET_HEADERS = ['Host', 'Asset_Owner', 'Asset_Criticality']
+ASSET_DATA = [
     ['srv-web-01', 'IT-Infra', 'High'],
     ['srv-db-01', 'IT-Infra', 'High'],
     ['srv-app-01', 'Dev-Team', 'Medium'],
@@ -20,29 +18,11 @@ asset_data = [
     ['pc-finance-01', 'Finance-Team', 'Medium']
 ]
 
-# Ambil daftar host yang 'sah' dari data aset
-known_hosts = [row[0] for row in asset_data]
-
-# Menulis file 'Asset_Inventory.csv'
-try:
-    with open('Asset_Inventory.csv', 'w', newline='', encoding='utf-8') as f:
-        writer = csv.writer(f)
-        writer.writerow(asset_headers)
-        writer.writerows(asset_data)
-    print("✅ File 'Asset_Inventory.csv' (master list) berhasil dibuat.")
-
-except IOError as e:
-    print(f"❌ GAGAL membuat 'Asset_Inventory.csv': {e}")
-
-# --- Bagian 2: Membuat 'Vulnerability_Scan.csv' ---
-# Ini adalah data mentah hasil scan kita.
-# Kolomnya: Nama_Kerentanan, Host
-
-scan_headers = ['Nama_Kerentanan', 'Host']
-scan_data = []
+# Data mentah hasil scan.
+SCAN_HEADERS = ['Nama_Kerentanan', 'Host']
 
 # Daftar kerentanan yang mungkin ditemukan
-vulnerabilities = [
+VULNERABILITIES = [
     'CVE-2021-44228 (Log4Shell)',
     'CVE-2023-34362 (MOVEit RCE)',
     'MS-21-001 (Exchange RCE)',
@@ -52,34 +32,62 @@ vulnerabilities = [
     'Default Admin Credentials'
 ]
 
-# Buat data scan palsu
-# Kita akan sengaja membuat beberapa host memiliki BANYAK kerentanan
-hosts_to_scan = (known_hosts * 3) + ['srv-web-02', 'pc-guest-01']  # Menambah 2 host 'tidak dikenal'
-random.shuffle(hosts_to_scan)
 
-# Hasilkan 50 temuan kerentanan
-for _ in range(50):
-    host = random.choice(hosts_to_scan)
-    vuln = random.choice(vulnerabilities)
+class TaskDataGenerator:
+    """Membuat daftar aset dan hasil scan kerentanan palsu."""
 
-    # Pastikan srv-web-01 (High Criticality) punya banyak masalah
-    if random.random() < 0.2:  # 20% kemungkinan
-        host = 'srv-web-01'
+    def __init__(self, total_findings: int = 50) -> None:
+        self.total_findings = total_findings
 
-    scan_data.append([vuln, host])
+    def build_scan_rows(self) -> list:
+        known_hosts = [row[0] for row in ASSET_DATA]
+        # Kita sengaja membuat beberapa host memiliki BANYAK kerentanan
+        hosts_to_scan = (known_hosts * 3) + ['srv-web-02', 'pc-guest-01']  # 2 host 'tidak dikenal'
+        random.shuffle(hosts_to_scan)
 
-# Urutkan berdasarkan host agar lebih mudah dilihat
-scan_data.sort(key=lambda x: x[1])
+        rows = []
+        for _ in range(self.total_findings):
+            host = random.choice(hosts_to_scan)
+            vuln = random.choice(VULNERABILITIES)
 
-# Menulis file 'Vulnerability_Scan.csv'
-try:
-    with open('Vulnerability_Scan.csv', 'w', newline='', encoding='utf-8') as f:
-        writer = csv.writer(f)
-        writer.writerow(scan_headers)
-        writer.writerows(scan_data)
-    print("✅ File 'Vulnerability_Scan.csv' (50 temuan) berhasil dibuat.")
+            # Pastikan srv-web-01 (High Criticality) punya banyak masalah
+            if random.random() < 0.2:  # 20% kemungkinan
+                host = 'srv-web-01'
 
-except IOError as e:
-    print(f"❌ GAGAL membuat 'Vulnerability_Scan.csv': {e}")
+            rows.append([vuln, host])
 
-print("\n🎉 Semua file untuk TUGAS Sesi 1.3 sudah siap!")
+        # Urutkan berdasarkan host agar lebih mudah dilihat
+        rows.sort(key=lambda x: x[1])
+        return rows
+
+    def write_csv(self, filename: str, headers: list, rows: list) -> None:
+        with open(filename, 'w', newline='', encoding='utf-8') as f:
+            writer = csv.writer(f)
+            writer.writerow(headers)
+            writer.writerows(rows)
+
+
+def main() -> int:
+    generator = TaskDataGenerator()
+    status = 0
+    try:
+        generator.write_csv('Asset_Inventory.csv', ASSET_HEADERS, ASSET_DATA)
+        print("✅ File 'Asset_Inventory.csv' (master list) berhasil dibuat.")
+    except IOError as e:
+        print(f"❌ GAGAL membuat 'Asset_Inventory.csv': {e}")
+        status = 1
+
+    rows = generator.build_scan_rows()
+    try:
+        generator.write_csv('Vulnerability_Scan.csv', SCAN_HEADERS, rows)
+        print("✅ File 'Vulnerability_Scan.csv' (50 temuan) berhasil dibuat.")
+    except IOError as e:
+        print(f"❌ GAGAL membuat 'Vulnerability_Scan.csv': {e}")
+        status = 1
+
+    print("\n🎉 Semua file untuk TUGAS Sesi 1.3 sudah siap!")
+    return status
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

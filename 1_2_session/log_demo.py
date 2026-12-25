@@ -1,3 +1,5 @@
+"""Membuat log login dummy dengan pola serangan brute force."""
+
 import pandas as pd
 import random
 from datetime import datetime, timedelta
@@ -17,62 +19,56 @@ attacker_user = 'attacker_01'
 attacker_ip = '198.51.100.12'
 attacker_status = 'Login Failed'
 
-log_data = []
+COLUMNS = ['Timestamp', 'IP_Address', 'Username', 'Status', 'Event_Description']
 
-current_time = datetime(2025, 11, 8, 0, 0, 0)
-full_day_seconds = 24 * 60 * 60
 
-for i in range(NUM_NORMAL_LOGS):
-    user = random.choice(normal_users)
-    ip = random.choice(normal_ips)
-    status = normal_status
-    desc = f'User {user} login from {ip}'
-    time_offset = timedelta(seconds=random.randint(1, full_day_seconds))
-    log_data.append([
-        (current_time + time_offset).isoformat(),
-        ip,
-        user,
-        status,
-        desc
-    ])
+class DemoLogGenerator:
+    """Membuat log normal, serangan, dan pengecoh."""
 
-for i in range(NUM_ANOMALY_SIGNAL):
-    user = attacker_user
-    ip = attacker_ip
-    status = attacker_status
-    desc = f'Failed login attempt for user {user} from {ip}'
-    attack_start_time = 10 * 60 * 60
-    time_offset = timedelta(seconds=random.randint(attack_start_time, attack_start_time + 600))
-    log_data.append([
-        (current_time + time_offset).isoformat(),
-        ip,
-        user,
-        status,
-        desc
-    ])
+    def __init__(self, start_time: datetime = datetime(2025, 11, 8, 0, 0, 0)) -> None:
+        self.start_time = start_time
 
-for i in range(NUM_ANOMALY_DISTRACTOR):
-    user = random.choice(normal_users)
-    ip = random.choice(normal_ips)
-    status = attacker_status
-    desc = f'Failed login attempt for user {user} from {ip}'
-    time_offset = timedelta(seconds=random.randint(1, full_day_seconds))
-    log_data.append([
-        (current_time + time_offset).isoformat(),
-        ip,
-        user,
-        status,
-        desc
-    ])
+    def _row(self, offset_seconds: int, ip: str, user: str, status: str, desc: str) -> list:
+        timestamp = (self.start_time + timedelta(seconds=offset_seconds)).isoformat()
+        return [timestamp, ip, user, status, desc]
 
-columns = ['Timestamp', 'IP_Address', 'Username', 'Status', 'Event_Description']
+    def build(self) -> pd.DataFrame:
+        log_data = []
+        full_day_seconds = 24 * 60 * 60
 
-df = pd.DataFrame(log_data, columns=columns)
+        for _ in range(NUM_NORMAL_LOGS):
+            user = random.choice(normal_users)
+            ip = random.choice(normal_ips)
+            desc = f'User {user} login from {ip}'
+            offset = random.randint(1, full_day_seconds)
+            log_data.append(self._row(offset, ip, user, normal_status, desc))
 
-df = df.sort_values(by='Timestamp').reset_index(drop=True)
+        attack_start_time = 10 * 60 * 60
+        for _ in range(NUM_ANOMALY_SIGNAL):
+            desc = f'Failed login attempt for user {attacker_user} from {attacker_ip}'
+            offset = random.randint(attack_start_time, attack_start_time + 600)
+            log_data.append(self._row(offset, attacker_ip, attacker_user, attacker_status, desc))
 
-file_name = 'dummy_log.csv'
-df.to_csv(file_name, index=False)
+        for _ in range(NUM_ANOMALY_DISTRACTOR):
+            user = random.choice(normal_users)
+            ip = random.choice(normal_ips)
+            desc = f'Failed login attempt for user {user} from {ip}'
+            offset = random.randint(1, full_day_seconds)
+            log_data.append(self._row(offset, ip, user, attacker_status, desc))
 
-print(f"File '{file_name}' berhasil dibuat dengan {len(df)} baris data.")
-print(df.head())
+        df = pd.DataFrame(log_data, columns=COLUMNS)
+        return df.sort_values(by='Timestamp').reset_index(drop=True)
+
+
+def main() -> int:
+    df = DemoLogGenerator().build()
+    file_name = 'dummy_log.csv'
+    df.to_csv(file_name, index=False)
+
+    print(f"File '{file_name}' berhasil dibuat dengan {len(df)} baris data.")
+    print(df.head())
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

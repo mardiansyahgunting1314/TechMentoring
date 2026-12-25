@@ -1,8 +1,10 @@
+"""Membuat data tugas: Asset_Inventory.csv dan Vulnerability_Scan.csv."""
+
 import csv
 import random
 
-asset_headers = ['Host', 'Asset_Owner', 'Asset_Criticality']
-asset_data = [
+ASSET_HEADERS = ['Host', 'Asset_Owner', 'Asset_Criticality']
+ASSET_DATA = [
     ['srv-web-01', 'IT-Infra', 'High'],
     ['srv-db-01', 'IT-Infra', 'High'],
     ['srv-app-01', 'Dev-Team', 'Medium'],
@@ -15,22 +17,8 @@ asset_data = [
     ['srv-staging-01', 'Dev-Team', 'Low']
 ]
 
-known_hosts = [row[0] for row in asset_data]
-
-nama_file_asset = 'Asset_Inventory.csv'
-
-try:
-    with open(nama_file_asset, 'w', newline='', encoding='utf-8') as f:
-        writer = csv.writer(f)
-        writer.writerow(asset_headers)
-        writer.writerows(asset_data)
-    print(f"File 'Asset_Inventory.csv' berhasil dibuat di lokasi ini.")
-except IOError as e:
-    print(f"GAGAL membuat 'Asset_Inventory.csv': {e}")
-
-
-scan_headers = ['Vulnerability_Name', 'Host']
-vulnerabilities = [
+SCAN_HEADERS = ['Vulnerability_Name', 'Host']
+VULNERABILITIES = [
     'CVE-2021-44228 (Log4Shell)',
     'MS17-010 (EternalBlue)',
     'Outdated Apache Server v2.4.50',
@@ -40,30 +28,59 @@ vulnerabilities = [
     'SQL Injection Vulnerable (login.php)'
 ]
 
-unknown_hosts = ['unknown-device-123', 'pc-guest-05']
-host_pool = (known_hosts * 7) + unknown_hosts
 
-scan_data = []
-for _ in range(75):
-    vuln = random.choice(vulnerabilities)
-    host = random.choice(host_pool)
+class HomeworkDataGenerator:
+    """Membuat daftar aset dan hasil scan kerentanan untuk tugas."""
 
-    if random.random() < 0.3:
-        host = random.choice(['srv-web-01', 'srv-db-01', 'pc-ceo-01'])
+    def __init__(self, total_findings: int = 75) -> None:
+        self.total_findings = total_findings
 
-    scan_data.append([vuln, host])
+    def build_scan_rows(self) -> list:
+        known_hosts = [row[0] for row in ASSET_DATA]
+        unknown_hosts = ['unknown-device-123', 'pc-guest-05']
+        host_pool = (known_hosts * 7) + unknown_hosts
 
-random.shuffle(scan_data)
+        rows = []
+        for _ in range(self.total_findings):
+            vuln = random.choice(VULNERABILITIES)
+            host = random.choice(host_pool)
 
-nama_file_scan = 'Vulnerability_Scan.csv'
+            if random.random() < 0.3:
+                host = random.choice(['srv-web-01', 'srv-db-01', 'pc-ceo-01'])
 
-try:
-    with open(nama_file_scan, 'w', newline='', encoding='utf-8') as f:
-        writer = csv.writer(f)
-        writer.writerow(scan_headers)
-        writer.writerows(scan_data)
-    print(f"File 'Vulnerability_Scan.csv' (75 temuan) berhasil dibuat di lokasi ini.")
-except IOError as e:
-    print(f"GAGAL membuat 'Vulnerability_Scan.csv': {e}")
+            rows.append([vuln, host])
 
-print(f"Semua file tugas untuk Sesi 1.3 sudah siap!")
+        random.shuffle(rows)
+        return rows
+
+    def write_csv(self, filename: str, headers: list, rows: list) -> None:
+        with open(filename, 'w', newline='', encoding='utf-8') as f:
+            writer = csv.writer(f)
+            writer.writerow(headers)
+            writer.writerows(rows)
+
+
+def main() -> int:
+    generator = HomeworkDataGenerator()
+    status = 0
+    try:
+        generator.write_csv('Asset_Inventory.csv', ASSET_HEADERS, ASSET_DATA)
+        print("File 'Asset_Inventory.csv' berhasil dibuat di lokasi ini.")
+    except IOError as e:
+        print(f"GAGAL membuat 'Asset_Inventory.csv': {e}")
+        status = 1
+
+    rows = generator.build_scan_rows()
+    try:
+        generator.write_csv('Vulnerability_Scan.csv', SCAN_HEADERS, rows)
+        print("File 'Vulnerability_Scan.csv' (75 temuan) berhasil dibuat di lokasi ini.")
+    except IOError as e:
+        print(f"GAGAL membuat 'Vulnerability_Scan.csv': {e}")
+        status = 1
+
+    print("Semua file tugas untuk Sesi 1.3 sudah siap!")
+    return status
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

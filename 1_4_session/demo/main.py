@@ -1,12 +1,11 @@
+"""Generate dummy vulnerability scan data."""
+
 import csv
 import random
 
-filename = "vulnerability_scan_dummy.csv"
-rows_to_generate = 500
+IPS = [f"192.168.1.{i}" for i in range(10, 31)]
 
-ips = [f"192.168.1.{i}" for i in range(10, 31)]
-
-vuln_database = [
+VULN_DATABASE = [
     ("SQL Injection", "Critical"),
     ("Remote Code Execution (RCE)", "Critical"),
     ("Default Password Enabled", "High"),
@@ -17,23 +16,40 @@ vuln_database = [
     ("Missing HttpOnly Flag", "Low")
 ]
 
-statuses = ["Open", "Closed", "Open", "Open"]
+STATUSES = ["Open", "Closed", "Open", "Open"]
 
-print(f"Generating {rows_to_generate} rows of dummy data...")
 
-with open(filename, mode='w', newline='') as file:
-    writer = csv.writer(file)
+class VulnerabilityScanGenerator:
+    """Writes random vulnerability findings to a CSV file."""
 
-    writer.writerow(["Host_IP", "Vulnerability_Name", "Severity", "Status"])
+    HEADERS = ["Host_IP", "Vulnerability_Name", "Severity", "Status"]
 
-    for i in range(rows_to_generate):
-        chosen_ip = random.choice(ips)
+    def __init__(self, filename: str = "vulnerability_scan_dummy.csv", rows: int = 500) -> None:
+        self.filename = filename
+        self.rows = rows
 
-        vuln_name, severity = random.choice(vuln_database)
+    def create_row(self) -> list:
+        chosen_ip = random.choice(IPS)
+        vuln_name, severity = random.choice(VULN_DATABASE)
+        chosen_status = random.choice(STATUSES)
+        return [chosen_ip, vuln_name, severity, chosen_status]
 
-        chosen_status = random.choice(statuses)
+    def write(self) -> None:
+        with open(self.filename, mode='w', newline='') as file:
+            writer = csv.writer(file)
+            writer.writerow(self.HEADERS)
+            for _ in range(self.rows):
+                writer.writerow(self.create_row())
 
-        writer.writerow([chosen_ip, vuln_name, severity, chosen_status])
 
-print(f"Success! File '{filename}' has been created.")
-print("You can now open this file in Excel.")
+def main() -> int:
+    generator = VulnerabilityScanGenerator()
+    print(f"Generating {generator.rows} rows of dummy data...")
+    generator.write()
+    print(f"Success! File '{generator.filename}' has been created.")
+    print("You can now open this file in Excel.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

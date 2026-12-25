@@ -1,13 +1,12 @@
+"""Membuat file log keamanan acak (security_logs.csv)."""
+
 import random
 import datetime
 import csv
 
-print("Memulai pembuatan file log CSV...")
-
 LOG_LEVELS = ["INFO", "WARNING", "ERROR", "CRITICAL", "DEBUG"]
 
-# --- PERUBAHAN DI SINI ---
-# IP_POOL sekarang hanya berisi 6 alamat IP unik
+# Hanya 6 alamat IP unik
 IP_POOL = [
     "192.168.1.10",
     "10.0.0.5",
@@ -16,8 +15,6 @@ IP_POOL = [
     "203.0.113.45",
     "198.51.100.12"
 ]
-# Loop 'for _ in range(50)' telah dihapus.
-# --- AKHIR PERUBAHAN ---
 
 MESSAGES = [
     "GET /api/v1/users HTTP/1.1",
@@ -38,32 +35,44 @@ TOTAL_LINES = 500
 HEADERS = ["Timestamp", "Level", "IP_Address", "Message"]
 
 
-def create_log_data():
-    base_time = datetime.datetime(2025, 11, 8, 15, 0, 0)
-    random_seconds = random.randint(0, 86400)
-    timestamp = (base_time - datetime.timedelta(seconds=random_seconds)).strftime('%Y-%m-%d %H:%M:%S')
+class SecurityLogGenerator:
+    """Menulis baris log acak ke satu file CSV."""
 
-    level = random.choice(LOG_LEVELS)
+    def __init__(self, output_file: str = OUTPUT_FILE_NAME, total_lines: int = TOTAL_LINES) -> None:
+        self.output_file = output_file
+        self.total_lines = total_lines
 
-    ip = random.choice(IP_POOL)
+    def create_row(self) -> list:
+        base_time = datetime.datetime(2025, 11, 8, 15, 0, 0)
+        random_seconds = random.randint(0, 86400)
+        timestamp = (base_time - datetime.timedelta(seconds=random_seconds)).strftime('%Y-%m-%d %H:%M:%S')
 
-    message = random.choice(MESSAGES)
+        level = random.choice(LOG_LEVELS)
+        ip = random.choice(IP_POOL)
+        message = random.choice(MESSAGES)
 
-    return [timestamp, level, ip, message]
+        return [timestamp, level, ip, message]
+
+    def write(self) -> None:
+        with open(self.output_file, 'w', newline='', encoding='utf-8') as f:
+            writer = csv.writer(f)
+            writer.writerow(HEADERS)
+            for _ in range(self.total_lines):
+                writer.writerow(self.create_row())
 
 
-try:
-    with open(OUTPUT_FILE_NAME, 'w', newline='', encoding='utf-8') as f:
-        writer = csv.writer(f)
+def main() -> int:
+    print("Memulai pembuatan file log CSV...")
+    generator = SecurityLogGenerator()
+    try:
+        generator.write()
+    except Exception as e:
+        print(f"Terjadi error: {e}")
+        return 1
+    print(f"\nBerhasil! {generator.total_lines} baris log telah dibuat.")
+    print(f"Data disimpan dalam satu file: {generator.output_file}")
+    return 0
 
-        writer.writerow(HEADERS)
 
-        for i in range(TOTAL_LINES):
-            log_data_list = create_log_data()
-            writer.writerow(log_data_list)
-
-    print(f"\nBerhasil! {TOTAL_LINES} baris log telah dibuat.")
-    print(f"Data disimpan dalam satu file: {OUTPUT_FILE_NAME}")
-
-except Exception as e:
-    print(f"Terjadi error: {e}")
+if __name__ == "__main__":
+    raise SystemExit(main())

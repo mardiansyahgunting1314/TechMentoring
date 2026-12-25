@@ -4,7 +4,7 @@ Structured mentoring materials and exercises for technical sessions (Python, dat
 
 ## Requirements
 
-- Python 3.8+
+- Python 3.9+
 - See `requirements.txt` for Python dependencies.
 
 ## Setup
@@ -31,8 +31,10 @@ Structured mentoring materials and exercises for technical sessions (Python, dat
 - `1_2_session` – Log practice and analysis
 - `1_3_session` – Task assignments and demos (singular/plural data)
 - `1_4_session` – Vulnerability scan demos
-- `2_1_session` – Tests and demos
+- `2_1_session` – List exercises
 - `2_2-session` – Session exercises
+
+The data generator scripts each define one small generator class and write their CSV files to the current directory.
 
 Run scripts from the directory that contains the script or adjust paths as needed.
 
